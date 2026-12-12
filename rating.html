@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шляпа — рейтинг</title>
+    <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/levels.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- таблица результатов из localStorage этого браузера -->
+  <h1 class="title">Рейтинг</h1>
+  <p class="sub">Результаты сохраняются в браузере</p>
+
+  <!-- сюда строятся строки с результатами -->
+  <div class="card wide">
+    <table class="rating">
+      <thead>
+        <tr><th>#</th><th>Игрок</th><th>Баллы</th><th>Итог</th><th>Дата</th></tr>
+      </thead>
+      <tbody id="body"></tbody>
+    </table>
+    <p id="empty" class="empty hidden">Пока никто не играл</p>
+  </div>
+
+  <div class="row">
+    <button class="btn" onclick="location.href='index.html'">Новая игра</button>
+    <button id="clearBtn" class="btn ghost">Очистить</button>
+  </div>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/rating.js"></script>
+</body>
+</html>

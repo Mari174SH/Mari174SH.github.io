@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Шляпа — заставка</title>
+    <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/levels.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- заставка: название и поле для имени -->
+  <div class="hat"><img src="img/hat.png" alt="Шляпа" width="96" height="96"></div>
+  <h1 class="title">Шляпа</h1>
+  <p class="sub">Игра со словами, слогами и загадками</p>
+
+  <!-- карточка входа -->
+  <div class="card">
+    <label class="label" for="nameInp">Имя игрока</label>
+    <input id="nameInp" class="inp" type="text" maxlength="20" placeholder="Например, Мария" autocomplete="off">
+    <p id="err" class="err"></p>
+    <button id="startBtn" class="btn">Начать игру</button>
+    <button class="btn ghost" onclick="location.href='rating.html'">Рейтинг игроков</button>
+  </div>
+
+  <!-- правила одной строкой -->
+  <p class="rules">
+    Три уровня: найди слово по признаку, собери слово из слогов,
+    соедини слова с определениями и отгадай загадку.
+    На всё — ограниченное время.
+  </p>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
