@@ -1,0 +1,95 @@
+/* Базовые стили */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #1b1b2f;
+  color: #eaeaea;
+  min-height: 100vh;
+  padding: 20px;
+}
+
+#app { max-width: 900px; margin: 0 auto; }
+#app .hidden { display: none !important; }
+
+#app .title {
+  font-size: 40px;
+  text-align: center;
+  color: #f9a826;
+  margin-bottom: 8px;
+  letter-spacing: 3px;
+}
+
+#app .sub {
+  text-align: center;
+  color: #9aa5c4;
+  margin-bottom: 24px;
+}
+
+#app .card {
+  background: #23233d;
+  border: 1px solid #35355a;
+  border-radius: 14px;
+  padding: 24px;
+  max-width: 520px;
+  margin: 0 auto 20px;
+}
+
+#app .card.wide { max-width: 760px; }
+
+#app .label {
+  display: block;
+  font-size: 13px;
+  color: #9aa5c4;
+  margin-bottom: 8px;
+}
+
+#app .inp {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: 2px solid #3a3a5c;
+  background: #16162a;
+  color: #fff;
+  outline: none;
+  margin-bottom: 12px;
+  font-family: inherit;
+}
+
+#app .inp:focus { border-color: #f9a826; }
+
+#app .err {
+  color: #ff6b6b;
+  font-size: 13px;
+  min-height: 18px;
+  margin-bottom: 8px;
+}
+
+#app .btn {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 8px;
+  background: #f9a826;
+  color: #1b1b2f;
+  cursor: pointer;
+  margin-bottom: 10px;
+  font-family: inherit;
+}
+
+#app .btn:hover { background: #ffb945; }
+
+#app .btn.ghost {
+  background: transparent;
+  color: #cdd5ea;
+  border: 1px solid #3a3a5c;
+}
+
+#app .btn.small { width: auto; padding: 8px 14px; font-size: 14px; margin: 0; }
+
+#app .row { display: flex; gap: 10px; max-width: 400px; margin: 0 auto; }
+#app .row .btn { margin-bottom: 0; }
