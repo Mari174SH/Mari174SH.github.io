@@ -29,6 +29,51 @@
     return id ? 'img/answers/' + id + '.svg' : '';
   }
 
+  // кэш картинок: без него на плашке мелькает предыдущая отгадка
+  var ICONS = {};
+
+  function preloadIcons() {
+    if (!S.PICTURES) return;
+    Object.keys(S.PICTURES).forEach(function (k) {
+      var id = S.PICTURES[k];
+      if (!id || ICONS[id]) return;
+      ICONS[id] = new Image();
+      ICONS[id].src = iconOf(k);
+    });
+  }
+
+  // картинку сначала грузим и декодируем, потом показываем плашку
+  function setPicture(img, answer, cb) {
+    var id = (S.PICTURES && S.PICTURES[answer]) || '';
+    var src = iconOf(answer);
+    var done = false, guard;
+
+    function finish() {
+      if (done) return;
+      done = true;
+      clearTimeout(guard);
+      if (src) img.setAttribute('src', src); // не .src: нужен относительный путь
+      else img.removeAttribute('src');
+      cb();
+    }
+
+    if (!src) return finish();
+
+    var probe = ICONS[id];
+    if (!probe) { probe = ICONS[id] = new Image(); probe.src = src; }
+
+    guard = setTimeout(finish, 400); // файла может не быть — не тормозим игру
+
+    if (probe.decode) {
+      probe.decode().then(finish, finish);
+    } else if (probe.complete) {
+      finish();
+    } else {
+      probe.addEventListener('load', finish);
+      probe.addEventListener('error', finish);
+    }
+  }
+
   S.Tasks.riddle = function (ctx) {
     var area = ctx.area, $ = ctx.$;
     var right = ctx.right, wrong = ctx.wrong, doneTask = ctx.done;
@@ -37,6 +82,7 @@
     var isRunning = ctx.isRunning;
 
     resetArea();
+    preloadIcons();
     $('hint').textContent = 'Задание 4 из 4 — найдите отгадку среди картинок';
 
     var r = S.one(riddlePool(level + 1));
@@ -184,17 +230,20 @@
       card.answer = card.isAnswer ? answer : pickDistractor();
       if (card.isAnswer) answerCard = card;
 
-      card.img.setAttribute('src', iconOf(card.answer));
-      card.el.dataset.pic = (S.PICTURES && S.PICTURES[card.answer]) || '';
-      card.el.classList.remove('out', 'wrong', 'right', 'freeze');
-      card.el.classList.add('show');
-      card.el.style.setProperty('--life', dur + 'ms');
-      place(card.el);
-      restartBar(card);
+      setPicture(card.img, card.answer, function () {
+        if (finished || !isRunning()) return;
 
-      card.state = 'live';
-      card.el.dataset.shown = String(Date.now());
-      schedule(card, function () { expire(card); }, dur);
+        card.el.dataset.pic = (S.PICTURES && S.PICTURES[card.answer]) || '';
+        card.el.classList.remove('out', 'wrong', 'right', 'freeze');
+        card.el.classList.add('show');
+        card.el.style.setProperty('--life', dur + 'ms');
+        place(card.el);
+        restartBar(card);
+
+        card.state = 'live';
+        card.el.dataset.shown = String(Date.now());
+        schedule(card, function () { expire(card); }, dur);
+      });
     }
 
     function expire(card) {
