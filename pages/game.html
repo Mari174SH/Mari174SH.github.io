@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="../images/hat.png">
+  <link rel="apple-touch-icon" href="../images/hat.png">
+  <title>Шляпа — игра</title>
+    <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/screens.css">
+  <link rel="stylesheet" href="../css/levels.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- верхняя панель: игрок, уровень, баллы, время -->
+  <div class="hud">
+    <div><span>Игрок</span><b id="hudPlayer">—</b></div>
+    <div><span>Уровень</span><b id="hudLevel">1/3</b></div>
+    <div><span>Баллы</span><b id="hudScore">0</b></div>
+    <div><span>Время</span><b id="hudTime">60</b></div>
+    <button id="soundBtn" class="btn ghost small" title="Звук">Звук вкл</button>
+    <button id="finishBtn" class="btn ghost small">Завершить</button>
+  </div>
+
+  <div id="tNav" class="tnav hidden">
+    <button class="tbtn" data-t="prev">◀ задание</button>
+    <button class="tbtn" data-t="next">задание ▶</button>
+    <button class="tbtn" data-t="lprev">◀ уровень</button>
+    <button class="tbtn" data-t="lnext">уровень ▶</button>
+  </div>
+
+  <!-- номер задания -->
+  <p id="hint" class="hint"></p>
+
+  <!-- сюда game.js рисует задание -->
+  <main id="area"></main>
+
+  <!-- всплывашка с начислением баллов -->
+  <div id="toast" class="toast"></div>
+
+  <!-- итоги игры, показываются в конце -->
+  <div id="final" class="overlay hidden">
+    <div class="card">
+      <h2 id="fTitle">Игра завершена</h2>
+      <p id="fReason" class="fReason"></p>
+      <table class="stats">
+        <tr><td>Игрок</td><td id="fPlayer"></td></tr>
+        <tr><td>Уровень</td><td id="fLevel"></td></tr>
+        <tr><td>Баллы</td><td id="fScore"></td></tr>
+        <tr><td>Верных</td><td id="fCorrect"></td></tr>
+        <tr><td>Ошибок</td><td id="fErrors"></td></tr>
+      </table>
+      <button id="againBtn" class="btn">Играть снова</button>
+      <button class="btn ghost" onclick="location.href='rating.html'">К рейтингу</button>
+      <button id="homeBtn" class="btn ghost" onclick="location.href='../index.html'">На главную</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="../js/data.js"></script>
+<script src="../js/hatdrop.js"></script>
+<script src="../js/sound.js"></script>
+<script src="../js/game.js"></script>
+<script src="../js/tasks/search.js"></script>
+<script src="../js/tasks/syllables.js"></script>
+<script src="../js/tasks/paths.js"></script>
+<script src="../js/tasks/riddle.js"></script>
+</body>
+</html>

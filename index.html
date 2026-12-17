@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="images/hat.png">
+  <link rel="apple-touch-icon" href="images/hat.png">
+  <title>Шляпа — заставка</title>
+    <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/levels.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="landing">
+<div id="app">
+
+  <h1 class="title">Шляпа</h1>
+  <p class="sub">Игра со словами, слогами и загадками</p>
+
+  <!-- карточка входа -->
+  <div class="card">
+    <label class="label" for="nameInp">Имя игрока</label>
+    <input id="nameInp" class="inp" type="text" maxlength="20" placeholder="Например, Мария" autocomplete="off">
+    <p id="err" class="err"></p>
+    <button id="startBtn" class="btn">Начать игру</button>
+    <button id="teacherBtn" class="btn ghost">Режим преподавателя</button>
+    <button id="soundBtn" class="btn ghost" title="Звук">Звук вкл</button>
+    <button class="btn ghost" onclick="location.href='pages/rating.html'">Рейтинг игроков</button>
+  </div>
+
+  <!-- шляпа под карточкой: сначала падает и качается, потом роняет буквы -->
+  <div class="hat-stage" id="hatStage">
+    <div class="hat-wrap">
+      <img class="hat-pic" src="images/hat.png" alt="Шляпа" width="120" height="120"
+          >
+    </div>
+  </div>
+
+  <!-- правила одной строкой -->
+  <p class="rules">
+    Три уровня: найди слово по признаку, собери слово из слогов,
+    соедини слова с определениями и отгадай загадку.
+    На всё — ограниченное время.
+  </p>
+
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/hatdrop.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
